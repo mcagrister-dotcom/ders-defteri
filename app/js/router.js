@@ -10,6 +10,8 @@ import { renderStudent } from './views/student-detail.js';
 import { renderPayments } from './views/payments.js';
 import { renderSettings } from './views/settings.js';
 import { renderPortal } from './portal/render.js';
+import { renderLogin } from './auth/login.js';
+import { renderAccount } from './auth/account.js';
 
 /* ================= Yönlendirme ================= */
 
@@ -25,8 +27,10 @@ const routes = [
 export function render() {
   const hash = location.hash || '#/';
   const share = hash.match(/^#\/p\/(.+)$/);
-  document.body.classList.toggle('portal', !!share);
+  const authPage = hash.match(/^#\/(giris|hesap)$/);
+  document.body.classList.toggle('portal', !!(share || authPage));
   if (share) { renderPortal(share[1]); return; }
+  if (authPage) { (authPage[1] === 'giris' ? renderLogin : renderAccount)(); return; }
   for (const [re, name, fn] of routes) {
     const m = hash.match(re);
     if (!m) continue;
