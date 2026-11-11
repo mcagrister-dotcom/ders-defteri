@@ -12,6 +12,7 @@ import { renderSettings } from './views/settings.js';
 import { renderPortal } from './portal/render.js';
 import { renderLogin } from './auth/login.js';
 import { renderAccount } from './auth/account.js';
+import { initAuthNav } from './auth/nav.js';
 
 /* ================= Yönlendirme ================= */
 
@@ -60,4 +61,5 @@ view.addEventListener('click', e => {
   if (d.action === 'add-payment') return paymentForm();
 });
 
+initAuthNav();
 render();
