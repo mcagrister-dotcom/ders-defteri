@@ -15,7 +15,7 @@ export async function renderAccount() {
   if (profile.role === 'teacher') { location.hash = '#/'; return; }
 
   const pending = takePendingInvite();
-  if (pending) { try { await acceptInvite(pending); profile = await getProfile(); } catch (err) { toast(trError(err)); } }
+  if (pending) { try { await acceptInvite(pending.code, pending.adult); profile = await getProfile(); } catch (err) { toast(trError(err)); } }
 
   const sb = await getClient();
   const { data: students, error } = await sb.from('students').select('id, name, instrument, level').order('name');

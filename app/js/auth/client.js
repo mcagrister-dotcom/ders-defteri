@@ -33,17 +33,23 @@ export async function signOut() {
 }
 
 /* Davet kodunu kabul eder (sunucu işlevi: kodu doğrular, rolü ve bağlantıyı atar). */
-export async function acceptInvite(code) {
+export async function acceptInvite(code, adult = false) {
   const sb = await getClient();
-  const { data, error } = await sb.rpc('accept_invite', { p_token: code.trim() });
+  const { data, error } = await sb.rpc('accept_invite', { p_token: code.trim(), p_adult: !!adult });
   if (error) throw error;
   return data;
 }
 
-export const savePendingInvite = code => { try { localStorage.setItem(PENDING_INVITE_KEY, code.trim()); } catch { /* yok say */ } };
+/* Bekleyen davet: kod ile birlikte öğrencinin "18 yaşını doldurdum" beyanı da saklanır. */
+export const savePendingInvite = (code, adult = false) => {
+  try { localStorage.setItem(PENDING_INVITE_KEY, JSON.stringify({ code: code.trim(), adult: !!adult })); } catch { /* yok say */ }
+};
 export const takePendingInvite = () => {
-  try { const c = localStorage.getItem(PENDING_INVITE_KEY); localStorage.removeItem(PENDING_INVITE_KEY); return c; }
-  catch { return null; }
+  try {
+    const raw = localStorage.getItem(PENDING_INVITE_KEY);
+    localStorage.removeItem(PENDING_INVITE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
 };
 
 /* Supabase hata iletilerini Türkçeleştirir; bilinmeyeni olduğu gibi gösterir. */

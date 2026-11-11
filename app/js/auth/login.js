@@ -43,6 +43,7 @@ function draw() {
         <form id="auth-form" class="auth-form" novalidate>
           ${needsCode ? `<label class="field">Davet kodu<input name="code" required autocomplete="off" placeholder="Öğretmeninin gönderdiği kod" /></label>` : ''}
           ${signup ? `<label class="field">Ad soyad<input name="name" required autocomplete="name" /></label>` : ''}
+          ${signup && tab === 'student' ? `<label class="check-row auth-declare"><input type="checkbox" name="adult" /><span>18 yaşını doldurdum.<br><small class="muted">18 yaşından küçükse boş bırak; öğretmeninin velinin hesabını önce bağlamış olması gerekir.</small></span></label>` : ''}
           <label class="field">E-posta<input name="email" type="email" required autocomplete="email" /></label>
           <label class="field">Şifre<input name="password" type="password" required minlength="8" autocomplete="${signup ? 'new-password' : 'current-password'}" /></label>
           <p class="auth-error" role="alert" ${ui.error ? '' : 'hidden'}>${esc(ui.error)}</p>
@@ -75,6 +76,7 @@ async function submit(e) {
   const password = String(f.get('password') || '');
   const name = String(f.get('name') || '').trim();
   const code = String(f.get('code') || '').trim();
+  const adult = f.get('adult') === 'on';
   const signup = ui.mode === 'signup';
 
   if (!email || !password) return fail('E-posta ve şifre gerekli.');
@@ -93,16 +95,16 @@ async function submit(e) {
       if (error) throw error;
       if (!data.session) {
         /* E-posta doğrulaması açık: kodu saklayıp ilk girişte uygularız. */
-        if (ui.tab !== 'teacher') savePendingInvite(code);
+        if (ui.tab !== 'teacher') savePendingInvite(code, adult);
         Object.assign(ui, { busy: false, mode: 'login', msg: 'Hesabın oluşturuldu. E-postana gelen bağlantıyla doğrula, sonra giriş yap.' });
         return draw();
       }
-      if (ui.tab !== 'teacher') await acceptInvite(code);
+      if (ui.tab !== 'teacher') await acceptInvite(code, adult);
     } else {
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
       const pending = takePendingInvite();
-      if (pending) { try { await acceptInvite(pending); } catch (err) { ui.msg = trError(err); } }
+      if (pending) { try { await acceptInvite(pending.code, pending.adult); } catch (err) { ui.msg = trError(err); } }
     }
     const profile = await getProfile();
     /* Sekme ile hesap rolü uyuşmuyorsa girişi reddet: üç giriş ayrıdır. */
