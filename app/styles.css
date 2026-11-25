@@ -75,6 +75,7 @@ a { color: inherit; }
   display: flex; align-items: center; gap: 12px;
   padding: 9px 12px; border-radius: 10px; text-decoration: none; color: var(--ink-2); font-weight: 500;
 }
+.nav a[hidden] { display: none; }
 .nav a:hover { background: var(--surface-2); color: var(--ink); }
 .nav a.active { background: var(--accent-soft); color: var(--accent); }
 .nav .ico { width: 18px; text-align: center; }

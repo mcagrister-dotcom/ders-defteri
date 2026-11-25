@@ -3,7 +3,7 @@
 import { signOut } from './client.js';
 import { toast } from '../toast.js';
 
-/* Menüdeki hesap bağlantısı: oturum açıksa "Çıkış yap", değilse "Hesap girişi".
+/* Menüdeki hesap bağlantısı: oturum açıksa "Çıkış yap" görünür; oturum yoksa gizli (giriş #/giris adresinden).
    Oturum varlığı yerel depolamadaki Supabase anahtarına bakılarak anlaşılır; böylece hesapsız
    kullanıcılar için Supabase kodu hiç yüklenmez. */
 const link = document.querySelector('.nav a[data-route="login"]');
@@ -20,6 +20,7 @@ function refresh() {
   link.querySelector('span:last-child').textContent = signedIn ? 'Çıkış yap' : 'Hesap girişi';
   link.setAttribute('href', signedIn ? '#/' : '#/giris');
   link.dataset.signedIn = signedIn ? '1' : '';
+  link.hidden = !signedIn; // hesap girişi henüz herkese açık değil; yalnızca oturumu olana çıkış bağlantısı görünür
 }
 
 export function initAuthNav() {
