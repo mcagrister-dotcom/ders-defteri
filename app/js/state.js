@@ -27,6 +27,7 @@ export const INSTRUMENT_GROUPS = {
     'Çello', 'Kontrbas', 'Flüt', 'Klarnet', 'Obua', 'Saksafon', 'Trompet', 'Mandolin', 'Bateri', 'Arp',
   ],
   'Ses eğitimi': ['Şan (Klasik)', 'Türk müziği ses eğitimi', 'Pop / caz vokal'],
+  'Müzik teorisi': ['Batı müziği teorisi', 'Türk müziği nazariyatı'],
 };
 export const INSTRUMENTS = Object.values(INSTRUMENT_GROUPS).flat();
 export const TRADITIONAL = new Set(INSTRUMENT_GROUPS['Geleneksel Türk çalgıları']);

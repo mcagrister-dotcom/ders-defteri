@@ -162,6 +162,7 @@ a { color: inherit; }
 .inst-line span { margin-right: 0.5ch; white-space: nowrap; }
 .trad { color: var(--brand); }
 .voice { color: var(--coral); }
+.theory { font-style: italic; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; text-transform: none; letter-spacing: 0.02em; }
 .legend span { color: var(--ink); }
 .legend .trad { color: var(--brand); }
