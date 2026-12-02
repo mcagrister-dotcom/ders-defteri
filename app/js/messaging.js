@@ -19,7 +19,8 @@ export async function shareForm(s) {
         Öğrenci ve veli bu bağlantıyla sıradaki dersi, ödevleri ve ders geçmişini görür; günlük çalışmasını kaydedip size WhatsApp’tan gönderebilir.
         Bağlantı oluşturulduğu anın özetini taşır — ödev verdikten sonra yeni bağlantı gönderin.
       </p>
-      <label class="row small" style="margin:10px 0"><input type="checkbox" id="sh-bal" style="width:auto" checked /> Ödeme / bakiye bilgisini ekle (veli için)</label>
+      <label class="row small" style="margin:10px 0"><input type="checkbox" id="sh-bal" style="width:auto" checked /> Ödeme / bakiye bilgisini ekle</label>
+      <p class="small muted" style="margin:-4px 0 10px">İşaretliyse bakiyeyi bağlantıya sahip herkes görür; öğrenci de Veli sekmesine geçerek görebilir. Öğrenci görmesin istiyorsanız işareti kaldırın.</p>
       <label class="field">Bağlantı<input id="sh-link" readonly /></label>
       <div class="row" style="margin-top:12px">
         <button type="button" id="sh-copy">Kopyala</button>
